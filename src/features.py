@@ -17,8 +17,7 @@ def extract_window_features(window: np.ndarray) -> np.ndarray:
     - przesunięcie netto (last - first)
     - maksymalną wartość bezwzględną różnicy klatka-do-klatki (peak velocity)
     """
-    if window.ndim != 2 or window.shape[1] != 5:
-        raise ValueError(f"Oczekiwano okna (T, 5), otrzymano {window.shape}")
+    validate_window(window)
 
     mean = np.mean(window, axis=0)
     std = np.std(window, axis=0)
@@ -28,6 +27,14 @@ def extract_window_features(window: np.ndarray) -> np.ndarray:
     peak_vel = np.max(np.abs(diffs), axis=0) if len(diffs) > 0 else np.zeros(5)
 
     return np.concatenate([mean, std, ptp, delta, peak_vel]).astype(np.float32)
+
+
+def validate_window(window: np.ndarray) -> None:
+    """Sprawdza kształt i poprawność liczbową pojedynczego okna (T, 5)."""
+    if window.ndim != 2 or window.shape[1] != 5:
+        raise ValueError(f"Oczekiwano okna (T, 5), otrzymano {window.shape}")
+    if not np.isfinite(window).all():
+        raise ValueError("Okno zawiera wartości NaN lub Inf.")
 
 
 def extract_features_batch(windows: np.ndarray) -> np.ndarray:
