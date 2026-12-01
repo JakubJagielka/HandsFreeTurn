@@ -1,0 +1,35 @@
+# Środowisko Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Dane i wytrenowane modele (RODO / rozmiar repozytorium)
+data/raw/
+data/processed/
+*.csv
+*.parquet
+models/*.joblib
+models/*.pkl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LaTeX pliki tymczasowe
+docs/*.aux
+docs/*.bbl
+docs/*.bcf
+docs/*.blg
+docs/*.log
+docs/*.out
+docs/*.run.xml
+docs/*.toc
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,120 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\selectlanguage{polish}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{biblatex}
+\usepackage{csquotes}
+\addbibresource{bib.bib}
+
+\begin{document}
+
+\nocite{*}
+
+\pagenumbering{gobble}
+\clearpage
+\begin{figure}[h]
+\centering
+% TODO(Mikołaj Kołodziej): Dodać logo uczelni do docs/media/ps-logo.png z szablonu na platformie
+% \includegraphics{media/ps-logo.png}
+\end{figure}
+\hspace{3cm}
+\begin{center}Dokumentacja projektowa\end{center}
+\begin{center}MLA 2026/2027\end{center}
+\hspace{3cm}
+\begin{center}\large\textbf{Aplikacje uczenia maszynowego \\w systemach interakcji człowiek-maszyna}\end{center}
+\begin{center}\textit{HandsFreeTurn -- bezdotykowy przewracacz nut i przepisów ruchami głowy}\end{center}
+\hspace{7cm}
+\begin{flushright}Kierunek: Informatyka
+\end{flushright}
+\begin{flushright}Członkowie zespołu:
+\par
+\textit{Jakub Jagiełka}
+\par
+\textit{Dominik Porębski}
+\par
+\textit{Mikołaj Kołodziej}
+\end{flushright}
+\vfill
+\begin{center}Gliwice, 2026/2027\end{center}
+
+\newpage
+\pagenumbering{arabic}
+\tableofcontents
+
+\newpage
+\section{Wprowadzenie}
+
+\subsection{Cel projektu}
+Celem projektu \textbf{HandsFreeTurn} jest stworzenie bezdotykowego systemu wspomagającego przewijanie dokumentów (nut muzycznych, przepisów kulinarnych, dokumentacji technicznej) za pomocą krótkich, intencjonalnych ruchów głowy i mimiki twarzy. Rozwiązanie adresuje problem użytkowników, którzy w trakcie wykonywania zadania mają zajęte lub zabrudzone dłonie i nie mogą swobodnie korzystać z klawiatury, myszy ani ekranu dotykowego.
+
+\subsection{Zespół projektowy}
+\begin{itemize}
+    \item \textbf{Jakub Jagiełka} :: Dane i ekstrakcja cech (ML Pipeline) :: Przygotowanie potoku danych, ekstrakcja kątów głowy i wskaźników mimiki z punktów twarzy MediaPipe FaceMesh, eksploracja danych.
+    \item \textbf{Dominik Porębski} :: Modelowanie i ewaluacja (ML \& Testy) :: Implementacja modelu bazowego i docelowego, strojenie hiperparametrów, testy jednostkowe i pomiar opóźnień.
+    \item \textbf{Mikołaj Kołodziej} :: Interfejs i badania HCI (UI \& Docs) :: Prototyp interfejsu w Streamlit, obsługa niepewności modelu i cofania błędów, badania użyteczności (SUS) oraz redakcja dokumentacji.
+\end{itemize}
+
+\newpage
+\section{Założenia projektowe}
+
+\subsection{Karta założeń (APP.1)}
+\begin{table}[h]
+\centering
+\begin{tabular}{p{3.8cm}p{10.5cm}}
+\toprule
+\textbf{Element} & \textbf{Ustalenia zespołu} \\
+\midrule
+Tytuł roboczy & HandsFreeTurn -- bezdotykowy przewracacz nut i przepisów \\
+Użytkownik i kontekst & Muzycy ćwiczący z nut na ekranie; osoby gotujące z przepisu w kuchni \\
+Problem & Brak możliwości wygodnego przewinięcia strony przy zajętych lub mokrych dłoniach \\
+Rola ML & Odróżnianie celowego gestu sterującego (\texttt{next\_page}, \texttt{prev\_page}, \texttt{scroll\_down}) od naturalnego ruchu głowy podczas czytania (\texttt{neutral}) \\
+Dane & Okna czasowe 15 klatek (pitch, yaw, roll, EAR, uniesienie brwi); na etapie APP.3 generator syntetyczny, docelowo zanonimizowane nagrania zespołu (bez przechowywania wideo w repozytorium) \\
+Interakcja & Kamera + interfejs Streamlit; komunikowanie pewności modelu, próg niepewności, cooldown oraz przycisk cofnięcia pomyłki \\
+Miary sukcesu & ML: Macro-F1, odsetek fałszywych alarmów, opóźnienie $< 30\text{ ms}$; HCI: wynik ankiety SUS, czas wykonania zadania, liczba błędnych przełączeń \\
+Zakres MVP & Działające przewijanie 4-stronicowego dokumentu gestem w lewo/prawo z obsługą progu pewności \\
+Ryzyka & Zmienne oświetlenie, fałszywe wyzwolenia przy naturalnym ruchu, kwestie prywatności (RODO -- przetwarzanie tylko wektorów kątów w pamięci) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% TODO(Mikołaj Kołodziej): Dodać wyeksportowany obraz mapy myśli (APP.1) w docs/media/mapa_mysli.png
+% \begin{figure}[h]
+% \centering
+% \includegraphics[width=0.9\textwidth]{media/mapa_mysli.png}
+% \caption{Mapa myśli projektu HandsFreeTurn.}
+% \end{figure}
+
+\newpage
+\section{Implementacja}
+% TODO(Jakub Jagiełka, Dominik Porębski, Mikołaj Kołodziej) -- uzupełnić w APP.6:
+% - Schemat architektury (kamera -> MediaPipe -> cechy okienowe -> klasyfikator -> Streamlit)
+% - Opis danych i ekstrakcji cech + Model Card (Mitchell i in., 2019)
+% - Porównanie modelu bazowego (LogisticRegression) i docelowego (APP.4)
+% - Zrzuty ekranu prototypu oraz instrukcja uruchomienia
+
+\newpage
+\section{Badania}
+% TODO(Dominik Porębski, Mikołaj Kołodziej) -- uzupełnić w APP.5 / APP.6:
+% - Wyniki ewaluacji modelu (Accuracy, Macro-F1, macierz pomyłek)
+% - Wyniki testów oprogramowania (pytest, pomiar opóźnienia w ms)
+% - Protokół i wyniki testów z 3-5 użytkownikami (zadania, czas, błędy, SUS)
+
+\newpage
+\section{Podsumowanie i wnioski}
+% TODO(Cały zespół) -- uzupełnić w APP.6:
+\begin{itemize}
+\item \textit{Podsumowanie}
+\item \textit{Wnioski}
+\end{itemize}
+
+\newpage
+\section{Spis literatury}
+
+\printbibliography[heading=none]
+
+\end{document}
