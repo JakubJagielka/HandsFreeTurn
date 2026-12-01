@@ -117,6 +117,12 @@ def main() -> None:
             ["Symulator ruchu głowy (APP.3)", "Kamera na żywo — MediaPipe (TODO APP.4)"],
         )
 
+        st.divider()
+        if st.button("Wróć na stronę 1"):
+            st.session_state.prev_page_idx = st.session_state.page_idx
+            st.session_state.page_idx = 0
+            st.rerun()
+
     col_doc, col_ctrl = st.columns([2, 1])
 
     with col_doc:
