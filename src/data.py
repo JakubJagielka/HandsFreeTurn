@@ -28,6 +28,9 @@ def generate_synthetic_dataset(
         X: tablica o kształcie (n_samples, window_size, 5)
         y: wektor etykiet całkowitych (0..3) odpowiadających CLASSES
     """
+    if n_samples_per_class <= 0:
+        raise ValueError("n_samples_per_class musi być liczbą dodatnią.")
+
     rng = np.random.default_rng(seed)
     t = np.linspace(0.0, 1.0, window_size)
 

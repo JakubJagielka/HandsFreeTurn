@@ -14,6 +14,13 @@ def test_extract_window_features_shape():
     assert feats.shape == (25,)
 
 
+def test_extract_window_features_rejects_nan():
+    window = np.zeros((WINDOW_SIZE, 5), dtype=np.float32)
+    window[0, 0] = np.nan
+    with pytest.raises(ValueError, match="NaN"):
+        extract_window_features(window)
+
+
 def test_prediction_is_probability_distribution(trained_baseline):
     window = np.zeros((WINDOW_SIZE, 5), dtype=np.float32)
     action, probs, is_uncertain = predict_window(trained_baseline, window)
