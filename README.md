@@ -12,7 +12,7 @@ Projekt zespołowy realizowany w ramach przedmiotu **Aplikacje uczenia maszynowe
 | **Dominik Porębski** | Modelowanie i ewaluacja (ML & Testy) | Model bazowy i docelowy (`src/model.py`), strojenie hiperparametrów, testy jednostkowe (`tests/`) |
 | **Mikołaj Kołodziej** | Interfejs i badania HCI (UI & Docs) | Prototyp w Streamlit (`src/app.py`), obsługa niepewności i błędów, testy SUS z użytkownikami, dokumentacja LaTeX (`docs/`) |
 
-## Cel i koncepcja (ML + HCI)
+## Cel i koncepcja (ML + HCI).
 
 Osoby grające na instrumencie (np. pianino, gitara) lub gotujące z przepisu w kuchni mają zajęte albo brudne ręce i nie mogą wygodnie przewijać stron na ekranie.
 - **ML:** Klasyfikacja krótkich okien czasowych (15 klatek) na podstawie orientacji głowy (`pitch`, `yaw`, `roll`), wskaźnika otwarcia oczu (`EAR`) i uniesienia brwi, odróżniająca celowy gest sterujący (`next_page`, `prev_page`, `scroll_down`) od naturalnych ruchów podczas czytania (`neutral`).
