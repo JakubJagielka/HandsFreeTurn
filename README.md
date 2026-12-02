@@ -34,7 +34,7 @@ Osoby grające na instrumencie (np. pianino, gitara) lub gotujące z przepisu w 
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── data/                    # (ignorowane w git poza ewentualnym README) dane surowe i przetworzone
+├── data/
 ├── notebooks/
 │   └── 01_eksploracja_danych.ipynb
 ├── src/
